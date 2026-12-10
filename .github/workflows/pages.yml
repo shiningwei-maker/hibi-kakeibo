@@ -15,20 +15,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: 取得程式碼
         uses: actions/checkout@v6
+      - name: 檢查網站檔案
+        run: |
+          test -s dist/index.html
+          node --check dist/app.js
+          node --check dist/sw.js
       - name: 設定 GitHub Pages
         uses: actions/configure-pages@v5
       - name: 上傳網站檔案
         uses: actions/upload-pages-artifact@v4
         with:
           path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: 發布網站
         id: deployment
         uses: actions/deploy-pages@v4
