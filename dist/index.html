@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="description" content="在自己的裝置上，輕鬆記錄收支與存款目標。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="日和記帳">
+  <title>日和記帳｜把日子好好記下來</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.92 3.32-.09-.02a1.7 1.7 0 0 0-1.8.65l-.05.08h-3.88l-.04-.08a1.7 1.7 0 0 0-1.81-.65l-.09.02-1.92-3.32.06-.06A1.7 1.7 0 0 0 8.6 15l-.08-.04v-3.92L8.6 11a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.92-3.32.09.02a1.7 1.7 0 0 0 1.8-.65l.05-.08h3.88l.04.08a1.7 1.7 0 0 0 1.81.65l.09-.02 1.92 3.32-.06.06A1.7 1.7 0 0 0 19.4 11l.08.04v3.92z" transform="translate(-2)"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M16 12h5M3 9h18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-.8L19 8.2 15.8 5 4.8 16zM14.5 6.5l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 17v3h14v-3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 17v3h14v-3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19.5 4.5C9 4 4 8.5 4.5 18.5 14.5 19 20 14 19.5 4.5ZM5 19 16 8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+</svg>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" data-page-link="overview" aria-label="日和記帳，回總覽">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17"/><circle cx="20" cy="20" r="5"/><circle cx="20" cy="20" r="1.3"/></svg></span>
+      <span><strong>日和記帳</strong><small>HIBI KAKEIBO</small></span>
+    </a>
+    <div class="side-label">MY NOTEBOOK <span>01</span></div>
+    <nav class="desktop-nav" aria-label="主要選單">
+      <button class="nav-item active" data-page="overview"><svg><use href="#i-home"/></svg><span>總覽</span><span class="nav-en">HOME</span></button>
+      <button class="nav-item" data-page="records"><svg><use href="#i-list"/></svg><span>記帳紀錄</span></button>
+      <button class="nav-item" data-page="analytics"><svg><use href="#i-chart"/></svg><span>圖表分析</span></button>
+      <button class="nav-item" data-page="settings"><svg><use href="#i-settings"/></svg><span>設定與備份</span></button>
+    </nav>
+    <div class="side-bottom"><div class="side-illustration"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M11 76h98M26 76c1-22 8-40 22-53m-3 17c-13-2-17-10-17-17 10 0 17 7 17 17Zm1 7c13-4 17-13 17-21-11 1-17 9-17 21ZM81 76V42m0 8c-11 0-16-6-16-13 10 0 16 5 16 13Zm0 8c12-1 17-8 17-15-10 0-17 6-17 15ZM19 76h72"/></svg></div><p>把每一天，<br>過成自己喜歡的樣子。</p><span>✳ &nbsp; MAKE EVERY DAY COUNT</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand"><span class="mini-mark">✳</span> 日和記帳</div><div class="top-caption">A LITTLE RECORD OF YOUR DAYS <span> / </span> 生活記錄</div><div class="top-actions"><button class="text-btn install-btn" id="installBtn" hidden>安裝 App</button><button class="button primary new-record"><svg><use href="#i-plus"/></svg>新增紀錄</button></div></header>
+    <div class="content">
+      <section class="page active" id="page-overview" aria-labelledby="overview-title">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR MONEY JOURNAL</div><h1 id="overview-title">好好生活，慢慢存。</h1><p>把每一筆日常，收進屬於自己的生活手帳。</p></div><div class="month-wrap"><span class="month-caption">現在查看</span><div class="month-picker"><button id="monthPrev" class="icon-btn" aria-label="上一個月"><svg><use href="#i-chevron-left"/></svg></button><label class="month-label"><svg><use href="#i-calendar"/></svg><input id="monthInput" type="month" aria-label="選擇月份"></label><button id="monthNext" class="icon-btn" aria-label="下一個月"><svg><use href="#i-chevron-right"/></svg></button></div></div></div>
+        <div class="section-heading"><div><span class="heading-decoration">✳</span><h2>這個月的收支</h2><span class="heading-en">MONTHLY SUMMARY</span></div><span class="date-label" id="overviewMonth"></span></div>
+        <div class="summary-grid">
+          <article class="stat-card income-card"><div class="stat-top"><span>本月收入</span><span class="stat-icon income-icon"><svg><use href="#i-up"/></svg></span></div><div class="stat-value" id="monthIncome">NT$ 0</div><div class="stat-foot"><span class="little-dot green"></span>這個月的收入</div></article>
+          <article class="stat-card expense-card"><div class="stat-top"><span>本月支出</span><span class="stat-icon expense-icon"><svg><use href="#i-down"/></svg></span></div><div class="stat-value" id="monthExpense">NT$ 0</div><div class="stat-foot"><span class="little-dot orange"></span>這個月的支出</div></article>
+          <article class="stat-card balance-card"><div class="stat-top"><span>本月結餘</span><span class="stat-icon balance-icon"><svg><use href="#i-wallet"/></svg></span></div><div class="stat-value" id="monthBalance">NT$ 0</div><div class="stat-foot">收入 − 支出</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel chart-panel"><div class="panel-header"><div><span class="panel-kicker">A LITTLE EVERY MONTH</span><h2>收支的步調</h2><p>近 6 個月的收入與支出</p></div><button class="quiet-link" data-page-link="analytics">查看分析 <svg><use href="#i-chevron-right"/></svg></button></div><div id="overviewChart" class="bar-chart"></div><div class="chart-legend"><span><i class="legend-income"></i>收入</span><span><i class="legend-expense"></i>支出</span></div></article>
+          <article class="goal-card"><div class="goal-art"><span class="goal-flower">✳</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 91c2-29 10-52 35-71M49 55c-20 0-25-13-24-24 16 0 26 9 24 24ZM58 43c1-17 12-25 25-27 0 14-8 24-25 27Z"/></svg></div><div class="goal-label"><svg><use href="#i-target"/></svg> 一點一滴的累積</div><h2>存款目標</h2><p>每個月的結餘，都是向目標前進的一步。</p><div class="goal-amount" id="goalAmount">NT$ 0</div><div class="goal-sub" id="goalTargetLabel">尚未設定目標</div><div class="progress-track" role="progressbar" id="goalProgress" aria-label="存款目標達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="goalProgressFill"></div></div><div class="progress-detail"><span id="goalPercent">—</span><button class="goal-edit" id="editGoal">設定目標 <svg><use href="#i-edit"/></svg></button></div><div class="goal-note" id="goalNote">累積金額為截至所選月份的收入減支出。</div></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-header recent-header"><div><span class="panel-kicker">THE LITTLE THINGS</span><h2>最近的紀錄</h2></div><button class="quiet-link" data-page-link="records">全部紀錄 <svg><use href="#i-chevron-right"/></svg></button></div><div id="recentList"></div></article>
+        <div class="footer-note"><span>✳</span> 一起把平凡日子，記得閃閃發亮。 <span>✳</span></div>
+      </section>
+      <section class="page" id="page-records" aria-labelledby="records-title"><div class="sub-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE MOMENTS</div><h1 id="records-title">記帳紀錄</h1><p>每一筆，都是生活的樣子。</p></div><button class="button primary new-record"><svg><use href="#i-plus"/></svg>新增紀錄</button></div>
+        <article class="panel filter-panel"><div class="filter-title"><h2>搜尋與篩選</h2><button id="resetFilters" class="quiet-link">清除篩選</button></div><div class="filter-grid"><label class="search-field"><span>關鍵字</span><div class="input-with-icon"><svg><use href="#i-search"/></svg><input id="filterKeyword" type="search" placeholder="搜尋項目或類別"></div></label><label><span>類別</span><select id="filterCategory"><option value="">全部類別</option></select></label><label><span>開始日期</span><input id="filterFrom" type="date"></label><label><span>結束日期</span><input id="filterTo" type="date"></label></div></article>
+        <article class="panel records-panel"><div class="list-heading"><div><h2>所有紀錄</h2><p id="recordCount">共 0 筆</p></div><select id="filterType" aria-label="篩選收支類型"><option value="">全部收支</option><option value="income">收入</option><option value="expense">支出</option></select></div><div id="recordList"></div></article>
+      </section>
+      <section class="page" id="page-analytics" aria-labelledby="analytics-title"><div class="sub-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> IN THE BIG PICTURE</div><h1 id="analytics-title">收支分析</h1><p>從日常裡，看看自己的生活節奏。</p></div><div class="analytics-month"><label>分析月份 <input id="analysisMonth" type="month"></label></div></div>
+        <article class="panel full-chart"><div class="panel-header"><div><span class="panel-kicker">INCOME & EXPENSES</span><h2>近 6 個月的收支</h2><p>以所選月份為終點</p></div></div><div id="analysisChart" class="bar-chart"></div><div class="chart-legend"><span><i class="legend-income"></i>收入</span><span><i class="legend-expense"></i>支出</span></div></article>
+        <div class="pie-grid"><article class="panel pie-panel"><div class="panel-header"><div><span class="panel-kicker">WHERE IT COMES FROM</span><h2>本月收入分類</h2><p>收入的組成比例</p></div></div><div id="incomePie" class="pie-body"></div></article><article class="panel pie-panel"><div class="panel-header"><div><span class="panel-kicker">WHERE IT GOES</span><h2>本月支出分類</h2><p>支出的組成比例</p></div></div><div id="expensePie" class="pie-body"></div></article></div>
+      </section>
+      <section class="page" id="page-settings" aria-labelledby="settings-title"><div class="sub-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> KEEP THINGS SAFE</div><h1 id="settings-title">設定與備份</h1><p>把重要的生活紀錄，好好收著。</p></div></div>
+        <div class="settings-grid"><article class="panel settings-card"><div class="setting-icon"><svg><use href="#i-target"/></svg></div><h2>存款目標</h2><p>設定一個想實現的目標，讓日常的累積更有方向。</p><div class="setting-value" id="settingsGoal">尚未設定</div><button class="button secondary" id="settingsEditGoal">設定或修改目標</button></article><article class="panel settings-card"><div class="setting-icon orange-bg"><svg><use href="#i-download"/></svg></div><h2>匯出紀錄</h2><p>完整備份包含帳本與存款目標；CSV 可用試算表開啟。</p><div class="button-row"><button class="button secondary" id="exportJson">下載完整備份</button><button class="button secondary" id="exportCsv">匯出 CSV</button></div></article><article class="panel settings-card"><div class="setting-icon"><svg><use href="#i-upload"/></svg></div><h2>匯入紀錄</h2><p>完整備份會取代目前資料；CSV 會新增至目前帳本。</p><label class="button secondary file-button">選擇 JSON / CSV 檔案<input id="importFile" type="file" accept=".json,.csv,application/json,text/csv"></label></article><article class="panel settings-card storage-card"><div class="setting-icon orange-bg"><svg><use href="#i-leaf"/></svg></div><h2>資料存放方式</h2><p>紀錄只儲存在目前的裝置與瀏覽器，不會自動同步。清除瀏覽器資料、換裝置前，請先下載完整備份。</p><p>首次連線開啟後可離線使用；不同裝置請透過匯出及匯入備份轉移資料。</p><button class="button secondary" id="installHelp">如何安裝到主畫面</button></article></div>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="行動版選單"><button class="mobile-nav-item active" data-page="overview"><svg><use href="#i-home"/></svg><span>總覽</span></button><button class="mobile-nav-item" data-page="records"><svg><use href="#i-list"/></svg><span>紀錄</span></button><button class="mobile-add new-record" aria-label="新增紀錄"><svg><use href="#i-plus"/></svg></button><button class="mobile-nav-item" data-page="analytics"><svg><use href="#i-chart"/></svg><span>分析</span></button><button class="mobile-nav-item" data-page="settings"><svg><use href="#i-settings"/></svg><span>設定</span></button></nav>
+<dialog id="recordDialog" class="dialog"><form id="recordForm"><div class="dialog-head"><div><span class="panel-kicker">A LITTLE RECORD</span><h2 id="recordDialogTitle">新增一筆紀錄</h2></div><button class="icon-btn close-dialog" type="button" aria-label="關閉"><svg><use href="#i-close"/></svg></button></div><div class="type-toggle"><label><input type="radio" name="recordType" value="expense" checked><span>支出</span></label><label><input type="radio" name="recordType" value="income"><span>收入</span></label></div><div class="form-grid"><label><span>日期</span><input id="recordDate" type="date" required></label><label><span>金額 <small>NT$</small></span><input id="recordAmount" type="number" min="0.01" max="1000000000" step="0.01" placeholder="0" inputmode="decimal" required></label><label class="full-field"><span>項目</span><input id="recordItem" maxlength="80" placeholder="例如：午餐、薪水" required></label><label class="full-field"><span>類別</span><input id="recordCategory" list="categorySuggestions" maxlength="40" placeholder="選擇或自行輸入類別" required><datalist id="categorySuggestions"></datalist></label></div><div class="dialog-actions"><button class="button secondary close-dialog" type="button">取消</button><button class="button primary" type="submit">儲存紀錄</button></div></form></dialog>
+<dialog id="goalDialog" class="dialog small-dialog"><form id="goalForm"><div class="dialog-head"><div><span class="panel-kicker">A GOAL FOR YOU</span><h2>設定存款目標</h2></div><button class="icon-btn close-dialog" type="button" aria-label="關閉"><svg><use href="#i-close"/></svg></button></div><p class="dialog-copy">累積存款依截至所選月份的每月結餘自動計算。輸入 0 可清除目標。</p><label class="goal-field"><span>目標金額 <small>NT$</small></span><input id="goalInput" type="number" min="0" max="1000000000" step="0.01" placeholder="例如：100000" inputmode="decimal" required></label><div class="dialog-actions"><button class="button secondary close-dialog" type="button">取消</button><button class="button primary" type="submit">儲存目標</button></div></form></dialog>
+<dialog id="helpDialog" class="dialog small-dialog"><div class="dialog-head"><div><span class="panel-kicker">ALWAYS BY YOUR SIDE</span><h2>安裝到主畫面</h2></div><button class="icon-btn close-dialog" type="button" aria-label="關閉"><svg><use href="#i-close"/></svg></button></div><div class="help-copy"><p><strong>Android：</strong>在 Chrome 選單中選擇「安裝應用程式」或「加到主畫面」。</p><p><strong>iPhone / iPad：</strong>在 Safari 點選「分享」，再選「加入主畫面」。</p><p>安裝前請先連線開啟此網頁。各瀏覽器的選單名稱可能略有不同。</p></div><div class="dialog-actions"><button class="button primary close-dialog" type="button">知道了</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js" defer></script>
+</body>
+</html>
